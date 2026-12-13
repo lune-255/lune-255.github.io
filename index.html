@@ -47,6 +47,9 @@
   .player p{color:var(--muted);font-size:14px;margin-top:16px}
   .player a{color:var(--aqua)}
   footer{max-width:1040px;margin:0 auto;padding:90px 24px 64px;color:var(--muted);font-size:13px;border-top:1px solid rgba(52,57,69,.08);margin-top:90px}
+  .linkrow{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
+  .linkrow a{background:#fff;color:var(--ink);text-decoration:none;padding:16px 30px;border-radius:999px;font-size:16px;font-weight:600;box-shadow:0 8px 28px rgba(52,57,69,.08);transition:transform .2s,color .2s}
+  .linkrow a:hover{transform:translateY(-2px);color:var(--aqua)}
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
   .reveal.on{opacity:1;transform:none}
   @media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr)}section{padding:76px 20px 12px}.player{padding:26px 20px}}
@@ -55,7 +58,7 @@
 <body>
 <nav><div class="in">
   <span class="logo">lune.</span>
-  <a href="#about">について</a><a href="#illust">イラスト</a><a href="#music">曲</a>
+  <a href="#about">について</a><a href="#illust">イラスト</a><a href="#music">曲</a><a href="#links">リンク</a>
 </div></nav>
 
 <header class="hero">
@@ -98,6 +101,17 @@
     <div class="track"><img class="jacket" src="images/not-yet-in-bloom.jpg" alt=""><button class="play" data-src="audio/not-yet-in-bloom.mp3" aria-label="再生">▶</button><span class="t">Not Yet in Bloom</span><span class="d">3:26</span></div>
     <audio id="audio" controls preload="none" style="width:100%;margin-top:20px"></audio>
     <p>全曲は <a href="https://suno.com/s/rjcSdIhnGyCI2G8h" target="_blank" rel="noopener">Sunoプレイリスト</a> で。</p>
+  </div>
+</section>
+
+<section id="links" class="reveal">
+  <p class="kicker">LINKS</p>
+  <h2>リンク</h2>
+  <div class="linkrow">
+    <a href="https://x.com/lune_255" target="_blank" rel="noopener">X</a>
+    <a href="https://www.instagram.com/lune.255" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://suno.com/@lune_255" target="_blank" rel="noopener">Suno</a>
+    <a href="https://www.tunecore.co.jp/artists?id=1178188" target="_blank" rel="noopener">TuneCore</a>
   </div>
 </section>
 
