@@ -90,6 +90,11 @@
   .grid{grid-template-columns:repeat(2,1fr)}
   .grid figure:first-child{grid-column:auto}
   .grid figure:first-child img{aspect-ratio:2/3}
+
+  .lightbox{position:fixed;inset:0;background:rgba(30,32,40,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .lightbox.on{display:flex}
+  .lightbox img{max-width:100%;max-height:92vh;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+  .grid figure,.gallery figure{cursor:zoom-in}
 </style>
 </head>
 <body>
@@ -175,6 +180,13 @@ audio.onpause=()=>{if(cur)cur.textContent='▶'};
 audio.onplay=()=>{if(cur)cur.textContent='⏸'};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script>
+const lb=document.getElementById('lightbox'),lbi=lb.querySelector('img');
+document.querySelectorAll('.grid img,.gallery img').forEach(im=>{im.onclick=()=>{lbi.src=im.src;lb.classList.add('on')}});
+lb.onclick=()=>lb.classList.remove('on');
 </script>
 </body>
 </html>
