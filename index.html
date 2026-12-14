@@ -114,6 +114,11 @@
 
   .logo-mark{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(72vw,560px);opacity:.13;pointer-events:none;z-index:0}
   @media(max-width:640px){.logo-mark{width:78vw}}
+
+  .news-list{border-top:1px solid var(--line)}
+  .news-list div{display:flex;gap:28px;padding:22px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+  .news-list time{color:var(--aqua);font-size:14px;letter-spacing:.08em;white-space:nowrap}
+  .news-list p{margin:0}
 </style>
 </head>
 <body>
@@ -136,6 +141,14 @@
   <h2>絵と音、<br>どちらも。</h2>
   <div class="bio">
     <p>良い音の先にある感情と、<br>可愛く、余白と空気感のある絵を。</p>
+  </div>
+</section>
+
+<section id="news" class="reveal">
+  <p class="kicker">NEWS</p>
+  <h2>News</h2>
+  <div class="news-list">
+    <div><time>2026.12.14</time><p>ホームページを作りました。</p></div>
   </div>
 </section>
 
