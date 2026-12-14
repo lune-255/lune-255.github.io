@@ -111,6 +111,9 @@
   .linkrow a{padding:30px}
   nav a{transition:color .2s}
   @media(prefers-reduced-motion:reduce){.hero img.bg,.dots span{animation:none}}
+
+  .logo-mark{position:fixed;right:-40px;bottom:-40px;width:280px;opacity:.16;pointer-events:none;z-index:0}
+  @media(max-width:640px){.logo-mark{width:190px;right:-30px;bottom:-30px}}
 </style>
 </head>
 <body>
@@ -204,5 +207,6 @@ const lb=document.getElementById('lightbox'),lbi=lb.querySelector('img');
 document.querySelectorAll('.grid img,.gallery img').forEach(im=>{im.onclick=()=>{lbi.src=im.src;lb.classList.add('on')}});
 lb.onclick=()=>lb.classList.remove('on');
 </script>
+<img class="logo-mark" src="images/logo.png" alt="">
 </body>
 </html>

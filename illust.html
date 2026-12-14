@@ -30,6 +30,9 @@ figure:hover img{transform:scale(1.04)}
   .lightbox.on{display:flex}
   .lightbox img{max-width:100%;max-height:92vh;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.4)}
   .grid figure,.gallery figure{cursor:zoom-in}
+
+  .logo-mark{position:fixed;right:-40px;bottom:-40px;width:280px;opacity:.16;pointer-events:none;z-index:0}
+  @media(max-width:640px){.logo-mark{width:190px;right:-30px;bottom:-30px}}
 </style></head><body>
 <nav><div class="in"><a class="logo" href="index.html">lune.</a><a href="index.html#about">About</a><a href="illust.html">Illustration</a><a href="index.html#music">Music</a><a href="index.html#links">Links</a></div></nav>
 <main><p class="kicker">ILLUSTRATION</p><h1>Illustration</h1>
@@ -47,4 +50,5 @@ const lb=document.getElementById('lightbox'),lbi=lb.querySelector('img');
 document.querySelectorAll('.grid img,.gallery img').forEach(im=>{im.onclick=()=>{lbi.src=im.src;lb.classList.add('on')}});
 lb.onclick=()=>lb.classList.remove('on');
 </script>
+<img class="logo-mark" src="images/logo.png" alt="">
 </body></html>
