@@ -20,7 +20,17 @@ nav a{color:var(--ink);text-decoration:none;font-size:14px}
 main{max-width:1040px;margin:0 auto;padding:80px 24px}
 .kicker{font-size:13px;letter-spacing:.32em;color:var(--aqua);font-weight:700}
 h1{font-size:clamp(36px,6vw,56px);margin-top:10px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.room{text-align:left;border:1px solid rgba(52,57,69,.1);background:#fff;border-radius:22px;padding:20px;cursor:pointer;font-family:inherit;color:var(--ink);transition:transform .3s,box-shadow .3s,border-color .3s}
+.room:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(52,57,69,.1)}
+.room.on{border-color:var(--aqua);box-shadow:0 12px 32px rgba(127,179,200,.22)}
+.room b{display:block;font-size:22px;letter-spacing:.04em}
+.room span{display:block;margin-top:6px;font-size:13px;color:var(--muted);line-height:1.6}
+.allbtn{margin-top:16px;border:0;background:none;color:var(--aqua);font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;padding:8px 0}
+.allbtn.on{text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+figure.hide{display:none}
+@media(max-width:640px){.rooms{grid-template-columns:1fr}}
 figure{overflow:hidden;border-radius:22px;background:#fff;box-shadow:0 10px 36px rgba(52,57,69,.09)}
 img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:2/3;transition:transform .6s}
 figure:hover img{transform:scale(1.04)}
@@ -36,26 +46,40 @@ figure:hover img{transform:scale(1.04)}
 </style></head><body>
 <nav><div class="in"><a class="logo" href="index.html">lune.</a><a href="index.html#about">About</a><a href="illust.html">Illustration</a><a href="index.html#music">Music</a><a href="index.html#links">Links</a></div></nav>
 <main><p class="kicker">ILLUSTRATION</p><h1>Illustration</h1>
+<div class="rooms">
+<button class="room" data-room="kawaii"><b>kawaii</b><span>白くて淡くて、可愛いが主役。</span></button>
+<button class="room" data-room="nostalgic"><b>nostalgic</b><span>記憶にないはずの懐かしさ。</span></button>
+<button class="room" data-room="pale"><b>pale</b><span>淡い色と、飛沫の欠片。</span></button>
+</div>
+<button class="allbtn on" data-room="all">View all</button>
 <div class="grid">
-<figure><img src="images/01.jpg" alt="" loading="lazy"></figure>
-<figure><img src="images/02.jpg" alt="" loading="lazy"></figure>
-<figure><img src="images/03.jpg" alt="" loading="lazy"></figure>
-<figure><img src="images/04.jpg" alt="" loading="lazy"></figure>
-<figure><img src="images/05.jpg" alt="" loading="lazy"></figure>
-<figure><img src="images/06.jpg" alt="" loading="lazy"></figure>
-<figure><img src="images/07.jpg" alt="" loading="lazy"></figure>
-<figure><img src="images/08.jpg" alt="" loading="lazy"></figure>
-<figure><img src="images/09.jpg" alt="" loading="lazy"></figure>
-<figure><img src="images/10.jpg" alt="" loading="lazy"></figure>
-<figure><img src="images/11.jpg" alt="" loading="lazy"></figure>
-<figure><img src="images/12.jpg" alt="" loading="lazy"></figure>
-<figure><img src="images/13.jpg" alt="" loading="lazy"></figure>
-<figure><img src="images/14.jpg" alt="" loading="lazy"></figure>
+<figure data-room="pale"><img src="images/01.jpg" alt="" loading="lazy"></figure>
+<figure data-room="nostalgic"><img src="images/02.jpg" alt="" loading="lazy"></figure>
+<figure data-room="pale"><img src="images/03.jpg" alt="" loading="lazy"></figure>
+<figure data-room="pale"><img src="images/04.jpg" alt="" loading="lazy"></figure>
+<figure data-room="kawaii"><img src="images/05.jpg" alt="" loading="lazy"></figure>
+<figure data-room="pale"><img src="images/06.jpg" alt="" loading="lazy"></figure>
+<figure data-room="pale"><img src="images/07.jpg" alt="" loading="lazy"></figure>
+<figure data-room="pale"><img src="images/08.jpg" alt="" loading="lazy"></figure>
+<figure data-room="kawaii"><img src="images/09.jpg" alt="" loading="lazy"></figure>
+<figure data-room="pale"><img src="images/10.jpg" alt="" loading="lazy"></figure>
+<figure data-room="nostalgic"><img src="images/11.jpg" alt="" loading="lazy"></figure>
+<figure data-room="kawaii"><img src="images/12.jpg" alt="" loading="lazy"></figure>
+<figure data-room="nostalgic"><img src="images/13.jpg" alt="" loading="lazy"></figure>
+<figure data-room="kawaii"><img src="images/14.jpg" alt="" loading="lazy"></figure>
 </div></main><div class="lightbox" id="lightbox"><img alt=""></div>
 
 <script>
 const lb=document.getElementById('lightbox'),lbi=lb.querySelector('img');
 document.querySelectorAll('.grid img,.gallery img').forEach(im=>{im.onclick=()=>{lbi.src=im.src;lb.classList.add('on')}});
 lb.onclick=()=>lb.classList.remove('on');
+document.querySelectorAll('[data-room]').forEach(btn=>{
+  if(btn.tagName!=='BUTTON')return;
+  btn.onclick=()=>{
+    const room=btn.dataset.room;
+    document.querySelectorAll('button[data-room]').forEach(b=>b.classList.toggle('on',b===btn));
+    document.querySelectorAll('.grid figure').forEach(f=>f.classList.toggle('hide',room!=='all'&&f.dataset.room!==room));
+  };
+});
 </script>
 </body></html>
