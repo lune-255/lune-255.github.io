@@ -13,7 +13,7 @@
 :root{--ink:#343945;--muted:#8a90a0;--bg:#f6f3ec;--aqua:#7fb3c8}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:"Hiragino Sans",sans-serif;line-height:1.7}
-nav{position:sticky;top:0;background:rgba(246,243,236,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(52,57,69,.08)}
+nav{position:sticky;top:0;z-index:40;background:rgba(246,243,236,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(52,57,69,.08)}
 nav .in{max-width:1040px;margin:0 auto;padding:14px 24px;display:flex;gap:28px;align-items:center}
 nav .logo{font-weight:700;font-size:19px;margin-right:auto;color:var(--ink);text-decoration:none}
 nav a{color:var(--ink);text-decoration:none;font-size:14px}
@@ -30,7 +30,7 @@ h1{font-size:clamp(36px,6vw,56px);margin-top:10px}
 .allbtn.on{text-decoration:underline}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
 figure.hide{display:none}
-@media(max-width:640px){.rooms{grid-template-columns:1fr}}
+@media(max-width:640px){main{padding:48px 20px}.rooms{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}.room{padding:14px 12px;border-radius:16px}.room b{font-size:15px}.room span{font-size:11px;line-height:1.5}nav .in{gap:16px;padding:12px 20px}nav a{font-size:13px}}
 figure{overflow:hidden;border-radius:22px;background:#fff;box-shadow:0 10px 36px rgba(52,57,69,.09)}
 img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:2/3;transition:transform .6s}
 figure:hover img{transform:scale(1.04)}
