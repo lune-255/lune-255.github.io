@@ -21,7 +21,7 @@ main{max-width:1040px;margin:0 auto;padding:80px 24px}
 .kicker{font-size:13px;letter-spacing:.32em;color:var(--aqua);font-weight:700}
 h1{font-size:clamp(36px,6vw,56px);margin-top:10px}
 .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-.room{text-align:left;border:1px solid rgba(52,57,69,.1);background:#fff;border-radius:22px;padding:20px;cursor:pointer;font-family:inherit;color:var(--ink);transition:transform .3s,box-shadow .3s,border-color .3s}
+.room{text-align:center;border:1px solid rgba(52,57,69,.1);background:#fff;border-radius:22px;padding:20px;cursor:pointer;font-family:inherit;color:var(--ink);transition:transform .3s,box-shadow .3s,border-color .3s}
 .room:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(52,57,69,.1)}
 .room.on{border-color:var(--aqua);box-shadow:0 12px 32px rgba(127,179,200,.22)}
 .room b{display:block;font-size:22px;letter-spacing:.04em}
@@ -47,9 +47,9 @@ figure:hover img{transform:scale(1.04)}
 <nav><div class="in"><a class="logo" href="index.html">lune.</a><a href="index.html#about">About</a><a href="illust.html">Illustration</a><a href="index.html#music">Music</a><a href="index.html#links">Links</a></div></nav>
 <main><p class="kicker">ILLUSTRATION</p><h1>Illustration</h1>
 <div class="rooms">
-<button class="room" data-room="kawaii"><b>kawaii</b><span>白くて淡くて、可愛いが主役。</span></button>
-<button class="room" data-room="nostalgic"><b>nostalgic</b><span>記憶にないはずの懐かしさ。</span></button>
-<button class="room" data-room="pale"><b>pale</b><span>淡い色と、飛沫の欠片。</span></button>
+<button class="room" data-room="kawaii"><b>kawaii</b></button>
+<button class="room" data-room="nostalgic"><b>nostalgic</b></button>
+<button class="room" data-room="pale"><b>pale</b></button>
 </div>
 <button class="allbtn on" data-room="all">View all</button>
 <div class="grid">
