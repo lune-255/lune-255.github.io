@@ -119,6 +119,17 @@
   .news-list div{display:flex;gap:28px;padding:22px 4px;border-bottom:1px solid var(--line);align-items:baseline}
   .news-list time{color:var(--aqua);font-size:14px;letter-spacing:.08em;white-space:nowrap}
   .news-list p{margin:0}
+
+  /* landscape phones: keep hero text off the face */
+  @media(orientation:landscape) and (max-height:540px){
+    .hero{min-height:100vh}
+    .hero img.bg{object-position:center 10%}
+    .hero::after{background:linear-gradient(to top,rgba(246,243,236,.97) 10%,rgba(246,243,236,.6) 58%,rgba(246,243,236,.12) 85%)}
+    .hero-text{padding-bottom:30px}
+    h1{font-size:54px}
+    .hero-text p{font-size:15px;margin-top:10px}
+    .dots{margin-top:14px}
+  }
 </style>
 </head>
 <body>
