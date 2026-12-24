@@ -10,42 +10,50 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <style>
-:root{--ink:#343945;--muted:#8a90a0;--bg:#f6f3ec;--aqua:#7fb3c8}
+:root{
+  --ink:#343945;--muted:#8a90a0;--bg:#f6f3ec;--aqua:#7fb3c8;
+  --line:rgba(52,57,69,.08);
+  --t-lg:19px;--t-md:17px;--t-sm:14px;
+  --r-lg:24px;--r-sm:16px;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:"Hiragino Sans",sans-serif;line-height:1.7}
-nav{position:sticky;top:0;z-index:40;background:rgba(246,243,236,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(52,57,69,.08)}
-nav .in{max-width:1040px;margin:0 auto;padding:14px 24px;display:flex;gap:28px;align-items:center}
-nav .logo{font-weight:700;font-size:19px;margin-right:auto;color:var(--ink);text-decoration:none}
-nav a{color:var(--ink);text-decoration:none;font-size:14px}
+body{background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Maru Gothic ProN",sans-serif;font-size:var(--t-md);line-height:1.7;-webkit-font-smoothing:antialiased}
+nav{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{max-width:1040px;margin:0 auto;padding:16px 24px;display:flex;gap:24px;align-items:center}
+nav .logo{font-weight:700;font-size:19px;letter-spacing:.04em;margin-right:auto;color:var(--ink);text-decoration:none}
+nav a{color:var(--ink);text-decoration:none;font-size:var(--t-sm);transition:color 200ms ease-out}
+nav a:hover{color:var(--aqua)}
 main{max-width:1040px;margin:0 auto;padding:80px 24px}
-.kicker{font-size:13px;letter-spacing:.32em;color:var(--aqua);font-weight:700}
-h1{font-size:clamp(36px,6vw,56px);margin-top:10px}
+h1{font-size:clamp(36px,6vw,56px);font-weight:700;letter-spacing:-.01em;line-height:1.15}
 .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-.room{text-align:center;border:1px solid rgba(52,57,69,.1);background:#fff;border-radius:22px;padding:20px;cursor:pointer;font-family:inherit;color:var(--ink);transition:transform .3s,box-shadow .3s,border-color .3s}
+.room{text-align:center;border:1px solid rgba(52,57,69,.1);background:#fff;border-radius:var(--r-lg);padding:24px 16px;cursor:pointer;font-family:inherit;font-size:var(--t-md);color:var(--ink);transition:transform 200ms ease-out,box-shadow 200ms ease-out,border-color 200ms ease-out}
 .room:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(52,57,69,.1)}
 .room.on{border-color:var(--aqua);box-shadow:0 12px 32px rgba(127,179,200,.22)}
-.room b{display:block;font-size:22px;letter-spacing:.04em}
-.room span{display:block;margin-top:6px;font-size:13px;color:var(--muted);line-height:1.6}
-.allbtn{margin-top:16px;border:0;background:none;color:var(--aqua);font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;padding:8px 0}
+.room b{display:block;font-size:var(--t-lg);letter-spacing:.04em}
+.allbtn{margin-top:16px;border:0;background:none;color:var(--aqua);font-weight:700;font-size:var(--t-sm);cursor:pointer;font-family:inherit;padding:8px 0;transition:color 200ms ease-out}
 .allbtn.on{text-decoration:underline}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+figure{overflow:hidden;border-radius:var(--r-lg);background:#fff;box-shadow:0 10px 36px rgba(52,57,69,.09);cursor:zoom-in}
 figure.hide{display:none}
-@media(max-width:640px){main{padding:48px 20px}.rooms{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}.room{padding:14px 12px;border-radius:16px}.room b{font-size:15px}.room span{font-size:11px;line-height:1.5}nav .in{gap:16px;padding:12px 20px}nav a{font-size:13px}}
-figure{overflow:hidden;border-radius:22px;background:#fff;box-shadow:0 10px 36px rgba(52,57,69,.09)}
-img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:2/3;transition:transform .6s}
+.grid img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:2/3;transition:transform 240ms ease-out}
 figure:hover img{transform:scale(1.04)}
-@media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
-
-  .lightbox{position:fixed;inset:0;background:rgba(30,32,40,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
-  .lightbox.on{display:flex}
-  .lightbox img{max-width:100%;max-height:92vh;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.4)}
-  .grid figure,.gallery figure{cursor:zoom-in}
-
-  .logo-mark{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(72vw,560px);opacity:.13;pointer-events:none;z-index:0}
-  @media(max-width:640px){.logo-mark{width:78vw}}
+.lightbox{position:fixed;inset:0;background:rgba(30,32,40,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:92vh;border-radius:var(--r-sm);box-shadow:0 24px 70px rgba(0,0,0,.4)}
+@media(max-width:640px){
+  main{padding:48px 20px}
+  nav .in{gap:16px;padding:12px 20px}
+  .rooms{gap:8px;margin-top:24px}
+  .room{padding:16px 8px;border-radius:var(--r-sm)}
+  .room b{font-size:var(--t-md);letter-spacing:.02em}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style></head><body>
 <nav><div class="in"><a class="logo" href="index.html">lune.</a><a href="index.html#about">About</a><a href="illust.html">Illustration</a><a href="index.html#music">Music</a><a href="index.html#links">Links</a></div></nav>
-<main><p class="kicker">ILLUSTRATION</p><h1>Illustration</h1>
+<main><h1>Illustration</h1>
 <div class="rooms">
 <button class="room" data-room="kawaii"><b>kawaii</b></button>
 <button class="room" data-room="nostalgic"><b>nostalgic</b></button>
