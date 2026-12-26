@@ -66,6 +66,16 @@
   footer{max-width:1040px;margin:96px auto 0;padding:96px 24px 64px;color:var(--muted);font-size:var(--t-sm);border-top:1px solid var(--line);text-align:center;letter-spacing:.08em}
   .reveal{opacity:0;transform:translateY(24px);transition:opacity 240ms ease-out,transform 240ms ease-out}
   .reveal.on{opacity:1;transform:none}
+  /* watercolor splash: background layer behind each .reveal section, spreads when .on is added */
+  .reveal{position:relative;isolation:isolate}
+  .splash{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .reveal:nth-of-type(even) .splash{transform:scaleX(-1)}
+  .splash i{position:absolute;display:block;filter:blur(10px);opacity:0;transform:scale(.55) rotate(-8deg);transition:opacity 1.2s cubic-bezier(.22,.61,.36,1),transform 1.2s cubic-bezier(.22,.61,.36,1);will-change:transform,opacity}
+  .splash .b1{--c:91,111,158;width:min(46%,440px);height:min(58%,360px);top:6%;left:4%;border-radius:62% 38% 54% 46%/48% 60% 40% 52%}
+  .splash .b2{--c:127,179,200;width:min(40%,380px);height:min(50%,320px);bottom:6%;right:4%;border-radius:44% 56% 38% 62%/58% 42% 58% 42%;transition-delay:120ms}
+  .splash .b3{--c:232,167,184;width:min(24%,220px);height:min(32%,200px);top:22%;right:22%;border-radius:55% 45% 63% 37%/41% 57% 43% 59%;transition-delay:240ms}
+  .splash i{background:radial-gradient(closest-side,rgba(var(--c),.42) 0%,rgba(var(--c),.55) 74%,rgba(var(--c),0) 100%)}
+  .reveal.on .splash i{opacity:.6;transform:none}
   .lightbox{position:fixed;inset:0;background:rgba(30,32,40,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
   .lightbox.on{display:flex}
   .lightbox img{max-width:100%;max-height:92vh;border-radius:var(--r-sm);box-shadow:0 24px 70px rgba(0,0,0,.4)}
@@ -79,6 +89,7 @@
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important;transition:none!important}
     .reveal{opacity:1;transform:none}
+    .splash{display:none}
   }
 
   /* landscape phones: keep hero text off the face */
@@ -177,6 +188,13 @@ document.querySelectorAll('.play').forEach(b=>{b.onclick=()=>{
 }});
 audio.onpause=()=>{if(cur)cur.textContent='▶'};
 audio.onplay=()=>{if(cur)cur.textContent='⏸'};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.querySelectorAll('.reveal').forEach((el,i)=>{
+    const s=document.createElement('div');s.className='splash';s.setAttribute('aria-hidden','true');
+    s.innerHTML='<i class="b1"></i><i class="b2"></i>'+(i%2?'':'<i class="b3"></i>');
+    el.prepend(s);
+  });
+}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
