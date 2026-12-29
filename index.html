@@ -102,6 +102,41 @@
     .hero-text p{font-size:15px;margin-top:10px}
     .dots{margin-top:14px}
   }
+
+  /* ===== motion (2026-12-29): spring easing / micro-interactions / hero letters ===== */
+  :root{
+    --spring:cubic-bezier(.34,1.3,.64,1);
+    --ease-out-soft:cubic-bezier(.22,1,.36,1);
+  }
+  /* scroll reveal: same timing, smoother curve (splash untouched) */
+  .reveal{transition-timing-function:var(--ease-out-soft)}
+  /* hover: slight lift with a gentle overshoot */
+  .card{transition:transform 420ms var(--spring)}
+  .card:hover{transform:translateY(-6px)}
+  .grid figure{transition:transform 420ms var(--spring)}
+  .grid figure:hover{transform:translateY(-4px)}
+  .grid img{transition:transform 420ms var(--ease-out-soft)}
+  .play{transition:transform 380ms var(--spring),background-color 200ms ease-out}
+  .linkrow a{transition:transform 420ms var(--spring),color 200ms ease-out,box-shadow 240ms ease-out}
+  /* press: quick push-in to .97, spring back on release (uses base transition) */
+  .card:active{transform:translateY(-6px) scale(.97);transition-duration:90ms;transition-timing-function:ease-out}
+  .play:active{transform:scale(.97);transition-duration:90ms;transition-timing-function:ease-out}
+  .linkrow a:active{transform:translateY(-2px) scale(.97);transition-duration:90ms;transition-timing-function:ease-out}
+  nav a,#illust p a{display:inline-block;position:relative;transition:color 200ms ease-out,transform 380ms var(--spring)}
+  nav a:active,#illust p a:active{transform:scale(.97);transition-duration:90ms}
+  /* underline slide: solid-colour bar, scaleX from left (no gradient) */
+  nav a::after,#illust p a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background-color:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform 320ms var(--ease-out-soft)}
+  nav a:hover::after,#illust p a:hover::after,nav a:focus-visible::after,#illust p a:focus-visible::after{transform:scaleX(1);transform-origin:left center}
+  /* hero title: letters fade in with a small stagger */
+  h1 .ch{display:inline-block;animation:chIn 700ms var(--ease-out-soft) both;animation-delay:calc(120ms + var(--i) * 70ms)}
+  @keyframes chIn{from{opacity:0;transform:translateY(.16em)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){
+    .card:hover,.grid figure:hover,.linkrow a:hover,.play:hover{transform:none}
+    .card:active,.play:active,.linkrow a:active,nav a:active,#illust p a:active{transform:none}
+    nav a::after,#illust p a::after{transform:scaleX(1);opacity:0}
+    nav a:hover::after,#illust p a:hover::after,nav a:focus-visible::after,#illust p a:focus-visible::after{opacity:1}
+    h1 .ch{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
@@ -194,6 +229,13 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     s.innerHTML='<i class="b1"></i><i class="b2"></i>'+(i%2?'':'<i class="b3"></i>');
     el.prepend(s);
   });
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const h=document.querySelector('.hero h1'),t=h.textContent;
+  h.setAttribute('aria-label',t);h.textContent='';
+  const w=document.createElement('span');w.setAttribute('aria-hidden','true');
+  [...t].forEach((c,i)=>{const s=document.createElement('span');s.className='ch';s.style.setProperty('--i',i);s.textContent=c;w.append(s)});
+  h.append(w);
 }
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
